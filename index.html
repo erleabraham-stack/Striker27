@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>STRIKER 27 SUPREME | Creado por Thiago Abraham</title>
+<style>
+:root{--bg:#0b0f17;--panel:#141b29;--accent:#00f59b;--accent2:#00a2ff;--gold:#ffd700;--text:#fff;--muted:#8b9bb4}
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',sans-serif;user-select:none}
+body{background:var(--bg);color:var(--text);overflow:hidden;height:100vh;display:flex;flex-direction:column}
+header{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;background:#141b29;border-bottom:1px solid #232f46;z-index:10;gap:8px}
+.logo{font-size:18px;font-weight:900;font-style:italic;line-height:1.1}.logo span{color:var(--accent)}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav button{background:transparent;border:none;color:var(--muted);padding:6px 10px;font-weight:700;cursor:pointer;border-radius:6px;font-size:11px;text-transform:uppercase}
+nav button:hover{background:#1e293b;color:var(--accent)}
+.status-bar{display:flex;gap:8px;align-items:center}
+.div-badge{background:#1e293b;padding:5px 10px;border-radius:20px;border:1px solid var(--accent2);color:var(--accent2);font-weight:800;font-size:11px}
+.coins{background:#1e293b;padding:5px 10px;border-radius:20px;border:1px solid var(--gold);color:var(--gold);font-weight:800;font-size:11px}
+.view{display:none;flex:1;padding:14px;overflow-y:auto}.view.active{display:flex;flex-direction:column}
+.card{width:126px;height:176px;border-radius:10px;padding:8px;background:linear-gradient(145deg,#2b2310,#5c4918,#2b2310);border:2px solid var(--gold);display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 6px 15px rgba(0,0,0,.5)}
+.card.silver{background:linear-gradient(145deg,#222831,#4a5568,#222831);border-color:#cbd5e1}
+.card.icon{background:linear-gradient(145deg,#2a241b,#f5e6c8,#b89f72);border-color:#fff;color:#1a150e}
+.card.toty{background:linear-gradient(145deg,#091534,#1e40af,#0f172a);border-color:#38bdf8;box-shadow:0 0 15px rgba(56,189,248,.4)}
+.card.goat{background:linear-gradient(145deg,#2e073f,#7a1cac,#ad49e1);border-color:#ffd700;box-shadow:0 0 18px rgba(173,73,225,.6)}
+.card.immortal{background:linear-gradient(145deg,#3b0712,#b91c1c,#f59e0b);border-color:#ffd700;box-shadow:0 0 22px rgba(255,215,0,.75)}
+.card.cosmic{background:linear-gradient(145deg,#020617,#0f766e,#38bdf8);border-color:#00f59b;box-shadow:0 0 25px rgba(0,245,155,.85)}
+.card-top{display:flex;justify-content:space-between}.card-ovr{font-size:22px;font-weight:900;line-height:1}.card-pos{font-size:11px;font-weight:800}
+.card-name{text-align:center;font-weight:800;font-size:12px;border-bottom:1px solid rgba(255,255,255,.2);padding-bottom:3px}
+.card.icon .card-name{border-color:rgba(0,0,0,.2)}
+.card-stats{display:grid;grid-template-columns:1fr 1fr;font-size:10px;font-weight:700;gap:2px 6px}
+.card-meta{font-size:9px;text-align:center;font-weight:800;opacity:.9}
+.squad-layout{display:grid;grid-template-columns:2fr 1fr;gap:14px;height:100%}
+.pitch-board{background:radial-gradient(circle,#1b4d3e,#0f2e25);border:2px solid #2d6a4f;border-radius:14px;padding:10px;display:flex;flex-direction:column;justify-content:space-between;align-items:center}
+.formation-row{display:flex;gap:14px;justify-content:center;width:100%}
+.slot{width:122px;height:172px;border:2px dashed rgba(255,255,255,.3);border-radius:10px;display:flex;align-items:center;justify-content:center;cursor:pointer;background:rgba(0,0,0,.25)}
+.slot.selected{border-color:var(--accent2);box-shadow:0 0 12px var(--accent2)}
+.club-panel{background:var(--panel);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:10px;overflow-y:auto}
+.club-grid,.market-list,.packs-row{display:flex;flex-wrap:wrap;gap:12px}
+.squad-stats{display:flex;gap:10px;background:#0f1522;padding:9px 12px;border-radius:8px;justify-content:space-between;align-items:center;width:100%;font-size:13px}
+.pts-bar{display:flex;gap:4px;align-items:center}.pt-dot{width:13px;height:8px;border-radius:3px;background:#26334d}.pt-dot.on{background:var(--accent)}
+.pack-box,.market-item{background:var(--panel);border:1px solid #2c3a57;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:7px;align-items:center;text-align:center}
+.pack-box{width:200px}
+.btn{background:var(--accent);color:#051b11;border:none;padding:7px 13px;border-radius:7px;font-weight:800;cursor:pointer;text-transform:uppercase;font-size:11px}
+.btn.secondary{background:#26334d;color:#fff}.btn.toty-btn{background:linear-gradient(90deg,#0284c7,#38bdf8);color:#fff}
+.btn.goat-btn{background:linear-gradient(90deg,#7a1cac,#ad49e1);color:#ffd700;border:1px solid #ffd700}
+.btn.imm-btn{background:linear-gradient(90deg,#b91c1c,#f59e0b);color:#fff;border:1px solid #ffd700}.btn.danger{background:#ef4444;color:#fff}
+input,select{background:#141b29;border:1px solid #2d3b55;color:#fff;padding:8px 12px;border-radius:7px;outline:none}
+#view-match{padding:0;position:relative;background:#070b12;align-items:center;justify-content:center}
+#match-canvas{width:100%;height:100%;display:block;cursor:crosshair}
+.hud-scoreboard{position:absolute;top:14px;left:20px;display:flex;align-items:center;background:rgba(11,15,23,.92);border-radius:8px;overflow:hidden;border:1px solid #2c3a57;font-weight:900;font-size:14px}
+.hud-team{padding:7px 11px}.hud-score{background:var(--accent);color:#051b11;padding:7px 11px;font-size:16px}
+.hud-time{background:#1e293b;padding:7px 10px;color:var(--muted);font-size:12px}.hud-auto-bar{position:absolute;top:14px;right:20px;display:flex;gap:8px;z-index:20}
+.hud-bottom{position:absolute;bottom:16px;right:20px;background:rgba(11,15,23,.88);padding:9px 14px;border-radius:10px;border:1px solid #2c3a57;width:210px;pointer-events:none}
+.bar-bg{width:100%;height:7px;background:#1e293b;border-radius:4px;overflow:hidden;margin-top:4px}
+.bar-fill{height:100%;width:0%;background:linear-gradient(90deg,#00f59b,#ffd700,#ef4444)}
+.controls-hint{position:absolute;bottom:16px;left:20px;background:rgba(11,15,23,.88);padding:8px 12px;border-radius:8px;font-size:11px;color:var(--muted);pointer-events:none}
+.goal-banner{position:absolute;top:40%;left:50%;transform:translate(-50%,-50%) scale(0);font-size:58px;font-weight:900;font-style:italic;color:var(--accent);text-shadow:0 0 25px rgba(0,245,155,.8);pointer-events:none;transition:.3s}
+.goal-banner.show{transform:translate(-50%,-50%) scale(1)}
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;justify-content:center;align-items:center;z-index:100}
+.modal-overlay.show{display:flex}.modal-box{background:var(--panel);border:1px solid var(--accent);border-radius:14px;padding:22px;text-align:center;max-width:440px;display:flex;flex-direction:column;align-items:center;gap:12px}
+.pen-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%;background:#0f2e25;padding:12px;border:2px solid #fff;border-radius:8px}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <div class="logo">STRIKER <span>27</span> SUPREME</div>
+    <div style="font-size:10px;color:var(--muted);font-weight:700;letter-spacing:.5px">Creado por <span style="color:var(--accent)">Thiago Abraham</span></div>
+  </div>
+  <nav>
+    <button onclick="switchView('squad')">Plantilla</button>
+    <button onclick="switchView('store')">Sobres</button>
+    <button onclick="switchView('market')">Mercado</button>
+    <button style="color:#00f59b" onclick="openChampions()">🏆 Copa Élite</button>
+    <button style="color:#e879f9" onclick="openSBC()">♻️ Canje 130</button>
+    <button style="color:#38bdf8" onclick="openPenalties()">🥅 Penales</button>
+    <button onclick="startMatch(false)">⚽ Jugar</button>
+    <button style="color:#ffd700" onclick="instantSimulate()">⚡ Rápido</button>
+    <button style="color:#ef4444" onclick="resetProgress()">🔄 Reiniciar</button>
+  </nav>
+  <div class="status-bar">
+    <div class="div-badge" id="div-display">DIV 10</div>
+    <div class="coins">🪙 <span id="coin-display">0</span></div>
+  </div>
+</header>
+
+<div id="view-squad" class="view active">
+  <div class="squad-layout">
+    <div class="pitch-board">
+      <div class="squad-stats">
+        <div>Media: <strong id="team-ovr" style="color:var(--accent)">61</strong></div>
+        <div>Química: <strong id="team-chem" style="color:var(--accent2)">0/18</strong></div>
+        <div class="pts-bar">Ascenso (<span id="pts-text">0/9</span>): <div id="pts-dots" style="display:flex;gap:3px;margin-left:5px"></div></div>
+      </div>
+      <div class="formation-row" id="slot-row-att"></div>
+      <div class="formation-row" id="slot-row-mid"></div>
+      <div class="formation-row" id="slot-row-def"></div>
+    </div>
+    <div class="club-panel"><h3>Mi Club (<span id="club-count">0</span>)</h3><div class="club-grid" id="club-grid"></div></div>
+  </div>
+</div>
+
+<div id="view-store" class="view">
+  <h2 style="margin-bottom:12px">Tienda de Sobres</h2>
+  <div class="packs-row">
+    <div class="pack-box"><h3 style="color:#cbd5e1">Plata</h3><p style="font-size:12px;color:var(--muted)">Media 79-83</p><button class="btn secondary" onclick="buyPack('silver',1500)">1,500 🪙</button></div>
+    <div class="pack-box" style="border-color:var(--gold)"><h3 style="color:var(--gold)">Oro</h3><p style="font-size:12px;color:var(--muted)">Media 86-92</p><button class="btn" onclick="buyPack('gold',5000)">5,000 🪙</button></div>
+    <div class="pack-box" style="border-color:#fff"><h3 style="color:#fff">Ícono</h3><p style="font-size:12px;color:var(--muted)">Leyendas 94-96</p><button class="btn" style="background:#fff" onclick="buyPack('icon',14000)">14,000 🪙</button></div>
+    <div class="pack-box" style="border-color:#38bdf8"><h3 style="color:#38bdf8">TOTY 97-99</h3><p style="font-size:12px;color:var(--muted)">Equipo del Año</p><button class="btn toty-btn" onclick="buyPack('toty',25000)">25,000 🪙</button></div>
+    <div class="pack-box" style="border-color:#ad49e1"><h3 style="color:#e879f9">GOAT 99-100</h3><p style="font-size:12px;color:var(--muted)">Leyendas Máximas</p><button class="btn goat-btn" onclick="buyPack('goat',45000)">45,000 🪙</button></div>
+    <div class="pack-box" style="border-color:#ffd700"><h3 style="color:#ffd700">IMMORTAL 112-120</h3><p style="font-size:12px;color:var(--muted)">Cartas rotas 120</p><button class="btn imm-btn" onclick="buyPack('immortal',110000)">110,000 🪙</button></div>
+  </div>
+</div>
+
+<div id="view-market" class="view">
+  <div style="display:flex;gap:10px;margin-bottom:14px">
+    <input type="text" id="market-search" placeholder="Buscar jugador..." oninput="renderMarket()">
+    <select id="market-pos" onchange="renderMarket()">
+      <option value="ALL">Todas</option><option value="DC">DC</option><option value="MC">MC</option><option value="DFC">DFC</option><option value="POR">POR</option>
+    </select>
+  </div>
+  <div class="market-list" id="market-list"></div>
+</div>
+
+<div id="view-match" class="view">
+  <canvas id="match-canvas" onmousedown="startShot()" onmouseup="releaseShot()" oncontextmenu="event.preventDefault();triggerPass()"></canvas>
+  <div class="hud-scoreboard">
+    <div class="hud-team">TU CLUB</div><div class="hud-score"><span id="score-home">0</span> - <span id="score-away">0</span></div>
+    <div class="hud-team" id="rival-label">RIVAL</div><div class="hud-time" id="match-clock">00:00</div>
+  </div>
+  <div class="hud-auto-bar">
+    <button id="toggle-auto-btn" class="btn toty-btn" onclick="toggleAutoPlay()">🤖 AUTO: OFF</button>
+    <button id="speed-btn" class="btn secondary" onclick="toggleSimSpeed()">⏩ 1x</button>
+    <button class="btn danger" onclick="endMatch()">⏹ Fin</button>
+  </div>
+  <div class="goal-banner" id="goal-banner">¡GOOOOL!</div>
+  <div class="controls-hint"><strong>WASD/Flechas:</strong> Mover | <strong>Shift:</strong> Sprint | <strong>E / Q:</strong> Barrida | <strong>X/Clic Der:</strong> Pase | <strong>Z/C/Clic Izq:</strong> Patear</div>
+  <div class="hud-bottom">
+    <div style="display:flex;justify-content:space-between;font-size:11px;font-weight:700"><span id="active-player-name">Jugador</span><span>TIRO</span></div>
+    <div class="bar-bg"><div class="bar-fill" id="shot-power-bar"></div></div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal"><div class="modal-box" id="modal-content"></div></div>
+<script>
+const PLAYERS_DB=[
+  {id:90,name:"Messi Dios 120",pos:"DC",ovr:120,pac:120,sho:120,pas:120,dri:120,nation:"ARG",league:"IMMORTAL",tier:"immortal",price:240000},
+  {id:91,name:"Pelé Eterno 118",pos:"DC",ovr:118,pac:118,sho:118,pas:116,dri:118,nation:"BRA",league:"IMMORTAL",tier:"immortal",price:200000},
+  {id:92,name:"Maradona Barrilete",pos:"MC",ovr:118,pac:116,sho:117,pas:119,dri:120,nation:"ARG",league:"IMMORTAL",tier:"immortal",price:200000},
+  {id:93,name:"Cristiano CR115",pos:"DC",ovr:115,pac:115,sho:118,pas:110,dri:114,nation:"POR",league:"IMMORTAL",tier:"immortal",price:170000},
+  {id:94,name:"Zidane Galáctico",pos:"MC",ovr:112,pac:108,sho:112,pas:116,dri:115,nation:"FRA",league:"IMMORTAL",tier:"immortal",price:145000},
+  {id:95,name:"Maldini Muralla",pos:"DFC",ovr:112,pac:110,sho:95,pas:108,dri:106,nation:"ITA",league:"IMMORTAL",tier:"immortal",price:145000},
+  {id:96,name:"Dibu Infinito 115",pos:"POR",ovr:115,pac:95,sho:85,pas:108,dri:98,nation:"ARG",league:"IMMORTAL",tier:"immortal",price:165000},
+  {id:97,name:"Yashin Leyenda 115",pos:"POR",ovr:115,pac:96,sho:80,pas:105,dri:99,nation:"RUS",league:"IMMORTAL",tier:"immortal",price:165000},
+  {id:31,name:"Messi Prime 100",pos:"DC",ovr:100,pac:99,sho:100,pas:100,dri:100,nation:"ARG",league:"GOAT",tier:"goat",price:95000},
+  {id:32,name:"Pelé Rey 100",pos:"DC",ovr:100,pac:99,sho:100,pas:99,dri:100,nation:"BRA",league:"GOAT",tier:"goat",price:95000},
+  {id:33,name:"Maradona D10S",pos:"MC",ovr:100,pac:98,sho:99,pas:100,dri:100,nation:"ARG",league:"GOAT",tier:"goat",price:95000},
+  {id:41,name:"Yashin 100",pos:"POR",ovr:100,pac:78,sho:60,pas:85,dri:80,nation:"RUS",league:"GOAT",tier:"goat",price:95000},
+  {id:70,name:"Di María Campeón",pos:"DC",ovr:99,pac:98,sho:97,pas:98,dri:99,nation:"ARG",league:"GOAT",tier:"goat",price:86000},
+  {id:71,name:"Neymar Futties",pos:"DC",ovr:99,pac:98,sho:96,pas:97,dri:100,nation:"BRA",league:"GOAT",tier:"goat",price:88000},
+  {id:34,name:"Cristiano 99",pos:"DC",ovr:99,pac:99,sho:100,pas:95,dri:98,nation:"POR",league:"GOAT",tier:"goat",price:85000},
+  {id:35,name:"Beckenbauer 99",pos:"DFC",ovr:99,pac:95,sho:90,pas:97,dri:95,nation:"GER",league:"GOAT",tier:"goat",price:80000},
+  {id:40,name:"Dibu GOAT 99",pos:"POR",ovr:99,pac:75,sho:65,pas:88,dri:78,nation:"ARG",league:"GOAT",tier:"goat",price:85000},
+  {id:21,name:"Messi TOTY",pos:"DC",ovr:99,pac:96,sho:99,pas:99,dri:99,nation:"ARG",league:"TOTY",tier:"toty",price:55000},
+  {id:23,name:"Mbappé TOTY",pos:"DC",ovr:98,pac:99,sho:97,pas:91,dri:98,nation:"FRA",league:"TOTY",tier:"toty",price:48000},
+  {id:51,name:"Lamine Yamal TOTY",pos:"DC",ovr:98,pac:98,sho:95,pas:96,dri:99,nation:"ESP",league:"TOTY",tier:"toty",price:48000},
+  {id:25,name:"Bellingham TOTY",pos:"MC",ovr:98,pac:94,sho:96,pas:96,dri:97,nation:"ENG",league:"TOTY",tier:"toty",price:46000},
+  {id:27,name:"Van Dijk TOTY",pos:"DFC",ovr:98,pac:92,sho:82,pas:90,dri:89,nation:"NED",league:"TOTY",tier:"toty",price:45000},
+  {id:42,name:"Courtois TOTY",pos:"POR",ovr:98,pac:70,sho:58,pas:84,dri:74,nation:"BEL",league:"TOTY",tier:"toty",price:46000},
+  {id:13,name:"Pelé",pos:"DC",ovr:96,pac:96,sho:96,pas:94,dri:97,nation:"BRA",league:"ICON",tier:"icon",price:32000},
+  {id:14,name:"Maradona",pos:"MC",ovr:96,pac:93,sho:94,pas:94,dri:98,nation:"ARG",league:"ICON",tier:"icon",price:32000},
+  {id:15,name:"Maldini",pos:"DFC",ovr:95,pac:88,sho:62,pas:80,dri:82,nation:"ITA",league:"ICON",tier:"icon",price:28000},
+  {id:44,name:"Casillas Ícono",pos:"POR",ovr:96,pac:76,sho:60,pas:86,dri:77,nation:"ESP",league:"ICON",tier:"icon",price:32000},
+  {id:1,name:"Mbappé",pos:"DC",ovr:91,pac:97,sho:90,pas:80,dri:92,nation:"FRA",league:"IBERIA",tier:"gold",price:14000},
+  {id:6,name:"Bellingham",pos:"MC",ovr:90,pac:82,sho:87,pas:85,dri:88,nation:"ENG",league:"IBERIA",tier:"gold",price:12000},
+  {id:10,name:"Van Dijk",pos:"DFC",ovr:89,pac:78,sho:60,pas:71,dri:72,nation:"NED",league:"ALBION",tier:"gold",price:9800},
+  {id:45,name:"Dibu Martínez",pos:"POR",ovr:90,pac:68,sho:60,pas:82,dri:72,nation:"ARG",league:"ALBION",tier:"gold",price:12000},
+  {id:16,name:"Garnacho",pos:"DC",ovr:82,pac:89,sho:78,pas:75,dri:84,nation:"ARG",league:"ALBION",tier:"silver",price:1800},
+  {id:66,name:"Mastantuono",pos:"MC",ovr:80,pac:81,sho:76,pas:81,dri:84,nation:"ARG",league:"IBERIA",tier:"silver",price:1500},
+  {id:46,name:"Armani",pos:"POR",ovr:81,pac:60,sho:52,pas:70,dri:64,nation:"ARG",league:"SUR",tier:"silver",price:1800},
+  {id:1001,name:"Mateo Juvenil",pos:"DC",ovr:62,pac:65,sho:61,pas:58,dri:63,nation:"ARG",league:"INICIAL",tier:"silver",price:500},
+  {id:1002,name:"Lucas Cantera",pos:"DC",ovr:61,pac:64,sho:60,pas:57,dri:62,nation:"ARG",league:"INICIAL",tier:"silver",price:500},
+  {id:1003,name:"Tomi Volante",pos:"MC",ovr:63,pac:62,sho:59,pas:64,dri:63,nation:"ARG",league:"INICIAL",tier:"silver",price:500},
+  {id:1004,name:"Santi Cinco",pos:"MC",ovr:61,pac:60,sho:58,pas:62,dri:61,nation:"ARG",league:"INICIAL",tier:"silver",price:500},
+  {id:1005,name:"Nico Central",pos:"DFC",ovr:62,pac:59,sho:45,pas:56,dri:55,nation:"ARG",league:"INICIAL",tier:"silver",price:500},
+  {id:1006,name:"Fede Arquero",pos:"POR",ovr:60,pac:50,sho:40,pas:55,dri:52,nation:"ARG",league:"INICIAL",tier:"silver",price:500}
+];
+
+const COSMIC_DB=[
+  {id:201,name:"Messi COSMIC 125",pos:"DC",ovr:125,pac:125,sho:125,pas:125,dri:125,nation:"ARG",league:"COSMIC",tier:"cosmic",price:500000},
+  {id:202,name:"Pelé COSMIC 125",pos:"DC",ovr:125,pac:125,sho:125,pas:124,dri:125,nation:"BRA",league:"COSMIC",tier:"cosmic",price:500000},
+  {id:203,name:"Maradona COSMIC",pos:"MC",ovr:125,pac:124,sho:125,pas:125,dri:125,nation:"ARG",league:"COSMIC",tier:"cosmic",price:500000},
+  {id:204,name:"Cristiano COSMIC",pos:"DC",ovr:124,pac:125,sho:125,pas:120,dri:124,nation:"POR",league:"COSMIC",tier:"cosmic",price:480000},
+  {id:205,name:"Maldini COSMIC",pos:"DFC",ovr:124,pac:122,sho:105,pas:120,dri:118,nation:"ITA",league:"COSMIC",tier:"cosmic",price:480000},
+  {id:206,name:"Dibu COSMIC 125",pos:"POR",ovr:125,pac:105,sho:95,pas:120,dri:110,nation:"ARG",league:"COSMIC",tier:"cosmic",price:500000}
+];
+
+const SUPREME_DB=[
+  {id:301,name:"Messi SUPREME 130",pos:"DC",ovr:130,pac:130,sho:130,pas:130,dri:130,nation:"ARG",league:"SUPREME",tier:"cosmic",price:999999},
+  {id:302,name:"Pelé SUPREME 130",pos:"DC",ovr:130,pac:130,sho:130,pas:129,dri:130,nation:"BRA",league:"SUPREME",tier:"cosmic",price:999999},
+  {id:303,name:"Maradona SUPREME",pos:"MC",ovr:130,pac:129,sho:130,pas:130,dri:130,nation:"ARG",league:"SUPREME",tier:"cosmic",price:999999},
+  {id:304,name:"Cristiano SUPREME",pos:"DC",ovr:129,pac:130,sho:130,pas:125,dri:129,nation:"POR",league:"SUPREME",tier:"cosmic",price:950000},
+  {id:305,name:"Dibu SUPREME 130",pos:"POR",ovr:130,pac:115,sho:105,pas:125,dri:120,nation:"ARG",league:"SUPREME",tier:"cosmic",price:999999}
+];
+
+let saved=JSON.parse(localStorage.getItem('striker27_zero_save')||'null');
+let coins=saved?saved.coins:0;
+let division=saved&&saved.division!==undefined?saved.division:10;
+let divPoints=saved&&saved.divPoints?saved.divPoints:0;
+let club=saved?saved.club:[
+  {uid:101,...PLAYERS_DB.find(p=>p.id===1001)},
+  {uid:102,...PLAYERS_DB.find(p=>p.id===1002)},
+  {uid:103,...PLAYERS_DB.find(p=>p.id===1003)},
+  {uid:104,...PLAYERS_DB.find(p=>p.id===1004)},
+  {uid:105,...PLAYERS_DB.find(p=>p.id===1005)},
+  {uid:106,...PLAYERS_DB.find(p=>p.id===1006)}
+];
+let lineup=saved&&saved.lineup.length===6?saved.lineup:[101,102,103,104,105,106];
+if(!club.some(c=>c.pos==='POR')){const gk={uid:Date.now(),...PLAYERS_DB.find(p=>p.id===1006)};club.push(gk);lineup[5]=gk.uid;}
+const SLOT_ROLES=["DC","DC","MC","MC","DFC","POR"];
+let selectedSlot=null;
+
+function getDivName(d){return d===0?"ÉLITE 🏆":`DIV ${d}`}
+function getRivalOvr(){return Math.min(118,64+(10-division)*5)}
+function saveGame(){localStorage.setItem('striker27_zero_save',JSON.stringify({coins,club,lineup,division,divPoints}))}
+function resetProgress(){
+  if(confirm("¿Seguro que querés borrar todo tu progreso y volver a empezar desde 0?")){
+    localStorage.removeItem('striker27_zero_save');
+    localStorage.removeItem('striker27_champ');
+    localStorage.removeItem('striker27_trophies');
+    location.reload();
+  }
+}
+function updateCoins(d){coins+=d;document.getElementById('coin-display').innerText=coins.toLocaleString();saveGame()}
+function switchView(n){document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));document.getElementById('view-'+n).classList.add('active');if(n==='squad')renderSquad();if(n==='market')renderMarket()}
+function createCardHTML(p){const l1=p.pos==='POR'?`EST ${p.ovr}`:`RIT ${p.pac}`,l2=p.pos==='POR'?`REF ${p.ovr-1}`:`REG ${p.dri}`,l3=p.pos==='POR'?`PAR ${p.ovr-2}`:`TIR ${p.sho}`,l4=p.pos==='POR'?`SAQ ${p.pas}`:`DEF ${p.ovr-4}`;return `<div class="card ${p.tier}"><div class="card-top"><div><div class="card-ovr">${p.ovr}</div><div class="card-pos">${p.pos}</div></div><div style="font-size:10px;font-weight:800">${p.nation}</div></div><div class="card-name">${p.name}</div><div class="card-stats"><div>${l1}</div><div>${l2}</div><div>${l3}</div><div>${l4}</div></div><div class="card-meta">${p.league}</div></div>`}
+function getTeamOvr(){const a=lineup.map(u=>club.find(c=>c.uid===u)).filter(Boolean);return a.length?Math.round(a.reduce((s,p)=>s+p.ovr,0)/a.length):61}
+
+function renderSquad(){
+  document.getElementById('coin-display').innerText=coins.toLocaleString();document.getElementById('div-display').innerText=getDivName(division);document.getElementById('pts-text').innerText=division===0?"MAX":`${divPoints}/9`;
+  const dots=document.getElementById('pts-dots');dots.innerHTML='';if(division>0){for(let i=1;i<=9;i++){const dt=document.createElement('div');dt.className='pt-dot'+(i<=divPoints?' on':'');dots.appendChild(dt)}}
+  const rows={att:document.getElementById('slot-row-att'),mid:document.getElementById('slot-row-mid'),def:document.getElementById('slot-row-def')};rows.att.innerHTML='';rows.mid.innerHTML='';rows.def.innerHTML='';
+  let chem=0;const active=lineup.map(u=>club.find(c=>c.uid===u));
+  active.forEach((p,i)=>{const role=SLOT_ROLES[i],tr=i<2?rows.att:(i<4?rows.mid:rows.def),s=document.createElement('div');s.className='slot'+(selectedSlot===i?' selected':'');s.onclick=()=>{selectedSlot=i;renderSquad()};if(p){if(p.pos===role)chem+=2;if(active.filter(x=>x&&(x.nation===p.nation||x.league===p.league)).length>1)chem+=1;s.innerHTML=createCardHTML(p)}else s.innerHTML=`<span style="font-weight:800;color:var(--muted)">+${role}</span>`;tr.appendChild(s)});
+  document.getElementById('team-ovr').innerText=getTeamOvr();document.getElementById('team-chem').innerText=`${Math.min(18,chem)}/18`;
+  const cg=document.getElementById('club-grid');cg.innerHTML='';document.getElementById('club-count').innerText=club.length;
+  club.sort((a,b)=>b.ovr-a.ovr).forEach(p=>{const inL=lineup.includes(p.uid),w=document.createElement('div');w.style.cssText='display:flex;flex-direction:column;gap:5px;align-items:center';w.innerHTML=createCardHTML(p);const br=document.createElement('div');br.style.cssText='display:flex;gap:4px';if(selectedSlot!==null&&!inL){const eb=document.createElement('button');eb.className='btn';eb.style.cssText='padding:3px 7px;font-size:10px';eb.innerText='Alinear';eb.onclick=()=>{lineup[selectedSlot]=p.uid;selectedSlot=null;saveGame();renderSquad()};br.appendChild(eb)}if(!inL){const sb=document.createElement('button');sb.className='btn danger';sb.style.cssText='padding:3px 7px;font-size:10px';const sp=Math.round(p.price*.6);sb.innerText=`Vender (${sp})`;sb.onclick=()=>{club=club.filter(c=>c.uid!==p.uid);updateCoins(sp);renderSquad()};br.appendChild(sb)}else{const b=document.createElement('span');b.style.cssText='font-size:10px;color:var(--accent);font-weight:700';b.innerText='Titular';br.appendChild(b)}w.appendChild(br);cg.appendChild(w)});
+}
+
+function buyPack(t,cost){if(coins<cost)return showModal("Monedas insuficientes","Simulá partidos o Copa Élite para ganar monedas.");updateCoins(-cost);const pool=PLAYERS_DB.filter(p=>p.tier===t&&p.id<1000);const won=pool[Math.floor(Math.random()*pool.length)],nc={uid:Date.now()+Math.random(),...won};club.push(nc);saveGame();showModal("¡NUEVO FICHAJE!",`${createCardHTML(nc)}<p style="font-size:12px;color:var(--muted)">Añadido al club</p>`)}
+function renderMarket(){const q=document.getElementById('market-search').value.toLowerCase(),pos=document.getElementById('market-pos').value,l=document.getElementById('market-list');l.innerHTML='';PLAYERS_DB.filter(p=>p.id<1000&&(pos==='ALL'||p.pos===pos)&&p.name.toLowerCase().includes(q)).sort((a,b)=>b.ovr-a.ovr).forEach(p=>{const it=document.createElement('div');it.className='market-item';it.innerHTML=createCardHTML(p);const bb=document.createElement('button');bb.className='btn';bb.innerText=`Fichar (${p.price.toLocaleString()} 🪙)`;bb.onclick=()=>{if(coins<p.price)return showModal("Sin monedas","No tenés presupuesto.");updateCoins(-p.price);club.push({uid:Date.now()+Math.random(),...p});saveGame();showModal("¡Fichado!",`${p.name} está en tu club.`)};it.appendChild(bb);l.appendChild(it)})}
+function showModal(t,h){document.getElementById('modal-content').innerHTML=`<h2 style="color:var(--accent)">${t}</h2>${h}<button class="btn" onclick="document.getElementById('modal').classList.remove('show')">Cerrar</button>`;document.getElementById('modal').classList.add('show')}
+
+function processMatchResult(hg,ag,modeLabel){
+  const divMult=1+(10-division)*0.35,ptsEarned=hg>ag?3:(hg===ag?1:0),totalReward=Math.round((3000+hg*900+(hg>ag?4500:(hg===ag?1500:500)))*divMult);
+  updateCoins(totalReward);let promoMsg="";
+  if(division>0){divPoints+=ptsEarned;if(divPoints>=9){division--;divPoints=0;const pb=(11-division)*6000;updateCoins(pb);promoMsg=`<div style="color:var(--accent);font-weight:800">🎉 ¡ASCENDISTE A ${getDivName(division)}! (+${pb.toLocaleString()} 🪙)</div>`}else promoMsg=`<p style="color:var(--accent2);font-size:13px">+${ptsEarned} pts (${divPoints}/9 para ascender)</p>`}else promoMsg=`<p style="color:var(--gold);font-size:13px">🏆 División Élite (Multiplicador x4.5)</p>`;
+  saveGame();showModal(modeLabel,`<div style="font-size:26px;font-weight:900">TU CLUB ${hg} - ${ag} RIVAL</div>${promoMsg}<p>Premio: <strong style="color:var(--gold)">+${totalReward.toLocaleString()} 🪙</strong></p>`);
+}
+function instantSimulate(){const diff=(getTeamOvr()-getRivalOvr())*0.25,hg=Math.max(0,Math.floor(Math.random()*4+1+diff)),ag=Math.max(0,Math.floor(Math.random()*3.5-diff*0.35));processMatchResult(hg,ag,"⚡ Resultado Rápido");renderSquad()}
+
+let champRound=parseInt(localStorage.getItem('striker27_champ')||'0'),trophies=parseInt(localStorage.getItem('striker27_trophies')||'0');
+const ROUNDS=["Cuartos de Final (Rival 115)","Semifinal (Rival 118)","GRAN FINAL (Rival 122)"];
+function openChampions(){showModal(`🏆 COPA ÉLITE (Trofeos: ${trophies})`,`<p style="font-size:14px;color:var(--accent2)">Fase actual: <strong>${ROUNDS[champRound]}</strong></p><p style="font-size:12px;color:var(--muted)">Ganá 3 partidos seguidos para levantar la Copa y ganar <strong>+200,000 🪙</strong>.</p><button class="btn" onclick="playChampMatch()">⚔️ Jugar Partido de Copa</button>`)}
+function playChampMatch(){
+  const diff=(getTeamOvr()-(115+champRound*3.5))*0.3;let hg=Math.max(1,Math.floor(Math.random()*4+1+diff)),ag=Math.max(0,Math.floor(Math.random()*3.5-diff*0.3));if(hg===ag)hg++;
+  if(hg>ag){champRound++;if(champRound>=3){champRound=0;trophies++;updateCoins(200000);localStorage.setItem('striker27_champ','0');localStorage.setItem('striker27_trophies',trophies);showModal("🏆 ¡CAMPEÓN DE COPA ÉLITE!",`<div style="font-size:26px;font-weight:900">${hg} - ${ag}</div><p>Trofeos totales: <strong>${trophies} 🏆</strong></p><p style="color:var(--gold);font-weight:800">+200,000 🪙 de premio</p>`)}else{localStorage.setItem('striker27_champ',champRound);showModal("✅ ¡Clasificado!",`<div style="font-size:26px;font-weight:900">${hg} - ${ag}</div><p>Siguiente fase: <strong>${ROUNDS[champRound]}</strong></p><button class="btn" onclick="playChampMatch()">Jugar Siguiente Ronda</button>`)}}
+  else{champRound=0;localStorage.setItem('striker27_champ','0');showModal("❌ Eliminado en Copa",`<div style="font-size:26px;font-weight:900">${hg} - ${ag}</div><p>Volvés a Cuartos de Final.</p>`)}
+}
+
+function openSBC(){
+  const bench=club.filter(c=>!lineup.includes(c.uid)).sort((a,b)=>b.ovr-a.ovr),top3Avg=bench.length>=3?Math.round((bench[0].ovr+bench[1].ovr+bench[2].ovr)/3):0;
+  const tiers=[{name:"TOTY (97-99)",minOvr:85,cost:10000,color:"#38bdf8",list:PLAYERS_DB.filter(p=>p.tier==='toty')},{name:"COSMIC (124-125)",minOvr:98,cost:50000,color:"#00f59b",list:COSMIC_DB},{name:"SUPREME (129-130)",minOvr:115,cost:150000,color:"#ffd700",list:SUPREME_DB}];
+  let html=`<p style="font-size:12px;color:var(--muted)">Tus 3 mejores suplentes promedian: <strong style="color:var(--accent)">${top3Avg} GRL</strong> (${bench.length} suplentes)</p><div style="max-height:320px;overflow-y:auto;width:100%;display:flex;flex-direction:column;gap:10px;text-align:left">`;
+  tiers.forEach(t=>{html+=`<div style="background:#0f1522;padding:10px;border-radius:8px;border:1px solid ${t.color}"><div style="font-weight:800;font-size:12px;color:${t.color}">${t.name} — Pide: 3 sup. (${t.minOvr}+ GRL) + ${t.cost.toLocaleString()} 🪙</div><div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px">`;t.list.forEach(p=>{html+=`<button class="btn secondary" style="font-size:10px;padding:5px 8px;border:1px solid ${t.color}" onclick="submitSBCChoice(${p.id},${t.minOvr},${t.cost})">${p.name} (${p.ovr})</button>`});html+=`</div></div>`});
+  html+=`</div>`;showModal("♻️ ELEGÍ TU CARTA DE CANJE",html);
+}
+function submitSBCChoice(playerId,minOvr,coinCost){
+  if(coins<coinCost)return showModal("Monedas insuficientes",`Necesitás ${coinCost.toLocaleString()} 🪙 para este canje.`);
+  const bench=club.filter(c=>!lineup.includes(c.uid)).sort((a,b)=>b.ovr-a.ovr);
+  if(bench.length<3)return showModal("Faltan suplentes","Necesitás tener al menos 3 cartas en el banco de suplentes.");
+  const avg=Math.round((bench[0].ovr+bench[1].ovr+bench[2].ovr)/3);
+  if(avg<minOvr)return showModal("GRL Insuficiente",`Tus 3 mejores suplentes promedian <strong>${avg} GRL</strong> y este desafío pide mínimo <strong>${minOvr} GRL</strong>.`);
+  const chosen=[...PLAYERS_DB,...COSMIC_DB,...SUPREME_DB].find(p=>p.id===playerId);if(!chosen)return;
+  updateCoins(-coinCost);const toRemove=bench.slice(0,3).map(b=>b.uid);club=club.filter(c=>!toRemove.includes(c.uid));
+  const nc={uid:Date.now()+Math.random(),...chosen};club.push(nc);saveGame();renderSquad();showModal("🔥 ¡FICHAJE DE CANJE ELEGIDO!",`${createCardHTML(nc)}<p style="font-size:12px;color:var(--accent)">¡Elegiste a ${chosen.name} y ya está en tu club!</p>`);
+}
+
+let penUser=0,penAI=0,penRound=0,penBusy=false;
+function openPenalties(){penUser=0;penAI=0;penRound=0;penBusy=false;renderPenaltyUI("Hacé clic adentro del arco donde quieras patear.")}
+function renderPenaltyUI(msg,anim){
+  const myGk=club.find(c=>c.uid===lineup[5])||{name:"Tu Arquero",ovr:60},bx=anim?anim.bx:50,by=anim?anim.by:88,gx=anim?anim.gx:50,gy=anim?anim.gy:55;
+  showModal(`🥅 PENALES (${penUser} - ${penAI}) | Ronda ${Math.min(5,penRound+1)}/5`,`<p style="font-size:12px;color:var(--accent);font-weight:700">${msg}</p><div id="pen-goal" onclick="shootPenaltyClick(event)" style="position:relative;width:340px;height:185px;background:linear-gradient(180deg,#0f172a 0%,#14532d 78%,#166534 100%);border-radius:10px;cursor:crosshair;overflow:hidden;border:1px solid #334155"><div style="position:absolute;left:35px;top:25px;width:270px;height:125px;border:5px solid #fff;border-bottom:none;background:repeating-linear-gradient(45deg,rgba(255,255,255,.12) 0,rgba(255,255,255,.12) 2px,transparent 2px,transparent 10px)"></div><div style="position:absolute;left:${gx}%;top:${gy}%;transform:translate(-50%,-50%);transition:.35s;font-size:28px">🧤</div><div style="position:absolute;left:${bx}%;top:${by}%;transform:translate(-50%,-50%);transition:.35s;font-size:20px">⚽</div></div><p style="font-size:11px;color:var(--muted)">Tu arquero (<strong>${myGk.name} ${myGk.ovr}</strong>) ataja automáticamente los tiros del rival.</p>`);
+}
+function shootPenaltyClick(e){
+  if(penBusy)return;penBusy=true;const rect=e.currentTarget.getBoundingClientRect(),clickX=((e.clientX-rect.left)/rect.width)*100,clickY=((e.clientY-rect.top)/rect.height)*100,inGoal=clickX>=12&&clickX<=88&&clickY>=15&&clickY<=80;
+  const isCorner=(clickX<27||clickX>73)&&(clickY<35||clickY>62),guessesRight=Math.random()<(isCorner?0.25:0.55),gkX=guessesRight?clickX+(Math.random()-.5)*14:22+Math.random()*56,gkY=guessesRight?clickY+(Math.random()-.5)*14:26+Math.random()*48,savedByKeeper=inGoal&&Math.hypot(clickX-gkX,clickY-gkY)<13;
+  let userMsg="";if(!inGoal)userMsg="❌ ¡Palo o afuera! Te pasaste de rosca.";else if(savedByKeeper)userMsg="🧤 ¡VUELO ESPECTACULAR! Te la atajó el arquero rival.";else{penUser++;userMsg="⚽ ¡GOOOOLAZO AL ÁNGULO!"}
+  renderPenaltyUI(userMsg,{bx:clickX,by:clickY,gx:gkX,gy:gkY});
+  setTimeout(()=>{
+    const myGk=club.find(c=>c.uid===lineup[5])||{name:"Fede",ovr:60},saveChance=Math.min(0.35,myGk.ovr/340),aiX=Math.random()<0.5?18+Math.random()*12:70+Math.random()*12,aiY=22+Math.random()*50;
+    let aiMsg="";if(Math.random()<saveChance){aiMsg=`🔥 ¡MILAGRO DE ${myGk.name.toUpperCase()}!`;renderPenaltyUI(`${userMsg} | ${aiMsg}`,{bx:aiX,by:aiY,gx:aiX,gy:aiY})}else{penAI++;aiMsg="⚠️ Golazo esquinado del rival.";renderPenaltyUI(`${userMsg} | ${aiMsg}`,{bx:aiX,by:aiY,gx:aiX>50?32:68,gy:52})}
+    penRound++;setTimeout(()=>{penBusy=false;if(penRound>=5&&penUser!==penAI){if(penUser>penAI){updateCoins(65000);showModal("🏆 ¡GANASTE LA TANDA ÉLITE!",`<div style="font-size:28px;font-weight:900">${penUser} - ${penAI}</div><p style="color:var(--gold)">Premio aumentado: +65,000 🪙</p>`)}else showModal("Perdiste en Penales",`<div style="font-size:28px;font-weight:900">${penUser} - ${penAI}</div><p>¡Muy cerca! Apuntá bien a los rincones.</p>`)}else renderPenaltyUI(`${aiMsg} Hacé clic en el arco para tu siguiente tiro.`)},1100);
+  },950);
+}
+
+const canvas=document.getElementById('match-canvas'),ctx=canvas.getContext('2d');
+let animId,matchActive=false,isAutoPlay=false,simSpeed=1,homeScore=0,awayScore=0,matchSeconds=0,keys={},shotCharge=0,isCharging=false,goalCooldown=false;
+let players=[],keepers=[],ball={x:650,y:380,z:0,vx:0,vy:0,vz:0,owner:null,isPass:false,passerTeam:null};
+function resizeCanvas(){canvas.width=window.innerWidth;canvas.height=window.innerHeight-55}
+window.addEventListener('resize',resizeCanvas);
+function toggleAutoPlay(){isAutoPlay=!isAutoPlay;const b=document.getElementById('toggle-auto-btn');b.innerText=isAutoPlay?'🤖 AUTO: ON':'🤖 AUTO: OFF';b.style.background=isAutoPlay?'#00f59b':'#0284c7';b.style.color=isAutoPlay?'#051b11':'#fff'}
+function toggleSimSpeed(){simSpeed=simSpeed===1?3:1;document.getElementById('speed-btn').innerText=`⏩ ${simSpeed}x`}
+
+function spawnPlayers(){
+  players=[];keepers=[];const rOvr=getRivalOvr();document.getElementById('rival-label').innerText=`RIVAL (${rOvr})`;
+  const hs=[[540,260],[540,500],[360,210],[360,550],[210,380]],as=[[760,260],[760,500],[940,210],[940,550],[1090,380]];
+  for(let i=0;i<5;i++){const d=club.find(c=>c.uid===lineup[i])||PLAYERS_DB[0],col=d.tier==='cosmic'?'#00f59b':(d.tier==='immortal'?'#f59e0b':(d.tier==='goat'?'#c084fc':'#38bdf8'));players.push({data:d,team:'home',color:col,x:hs[i][0],y:hs[i][1],hx:hs[i][0],hy:hs[i][1],angle:0,speed:3.2+(d.pac/52),stamina:100,slideCd:0,stealCd:0})}
+  const rivalPool=PLAYERS_DB.filter(p=>p.pos!=='POR'&&Math.abs(p.ovr-rOvr)<=16),poolToUse=rivalPool.length>=5?rivalPool:PLAYERS_DB.filter(p=>p.pos!=='POR'),shuffled=[...poolToUse].sort(()=>Math.random()-0.5);
+  for(let i=0;i<5;i++){const rd=shuffled[i%shuffled.length];players.push({data:rd,team:'away',color:'#ef4444',x:as[i][0],y:as[i][1],hx:as[i][0],hy:as[i][1],angle:Math.PI,speed:3.0+(rd.pac/55),stamina:100,slideCd:0,stealCd:0})}
+  const myGk=club.find(c=>c.uid===lineup[5])||{name:"Fede",ovr:60},rivalGks=PLAYERS_DB.filter(p=>p.pos==='POR'),rGk=rivalGks[Math.floor(Math.random()*rivalGks.length)]||{name:"Armani",ovr:rOvr};
+  keepers.push({data:myGk,team:'home',color:'#facc15',x:75,y:380,dive:0,holdTimer:0});keepers.push({data:rGk,team:'away',color:'#fb923c',x:1225,y:380,dive:0,holdTimer:0});
+}
+
+function startMatch(auto=false){switchView('match');resizeCanvas();homeScore=0;awayScore=0;matchSeconds=0;simSpeed=auto?3:1;goalCooldown=false;isAutoPlay=!auto;toggleAutoPlay();document.getElementById('score-home').innerText='0';document.getElementById('score-away').innerText='0';spawnPlayers();resetPositions('home');matchActive=true;if(animId)cancelAnimationFrame(animId);loop()}
+function resetPositions(kickoffTeam='home'){const kicker=players.find(p=>p.team===kickoffTeam)||players[0];players.forEach(p=>{p.x=p.hx;p.y=p.hy;p.slideCd=0;p.stealCd=0});keepers.forEach(k=>{k.y=380;k.dive=0;k.holdTimer=0});kicker.x=650;kicker.y=380;ball={x:650,y:380,z:0,vx:0,vy:0,vz:0,owner:kicker,isPass:false,passerTeam:null}}
+function triggerGoal(t){if(goalCooldown)return;goalCooldown=true;if(t==='home'){homeScore++;document.getElementById('score-home').innerText=homeScore}else{awayScore++;document.getElementById('score-away').innerText=awayScore}const nextKickoff=t==='home'?'away':'home',b=document.getElementById('goal-banner');b.classList.add('show');setTimeout(()=>{b.classList.remove('show');resetPositions(nextKickoff);goalCooldown=false},900/simSpeed)}
+function endMatch(){matchActive=false;if(animId)cancelAnimationFrame(animId);processMatchResult(homeScore,awayScore,"Final del Partido");switchView('squad')}
+function getControlledPlayer(){if(ball.owner&&ball.owner.team==='home')return ball.owner;let cl=players[0],md=9999;players.filter(p=>p.team==='home').forEach(p=>{const d=Math.hypot(p.x-ball.x,p.y-ball.y);if(d<md){md=d;cl=p}});return cl}
+function passBall(fp){const mates=players.filter(p=>p.team===fp.team&&p!==fp);let nearest=mates[0],minDist=9999;mates.forEach(m=>{const d=Math.hypot(m.x-fp.x,m.y-fp.y);if(d<minDist){minDist=d;nearest=m}});const a=Math.atan2(nearest.y-ball.y,nearest.x-ball.x);ball.owner=null;ball.isPass=true;ball.passerTeam=fp.team;ball.vx=Math.cos(a)*12.5;ball.vy=Math.sin(a)*12.5;ball.vz=0}
+function shootBall(fp,pw){const gx=fp.team==='home'?1245:55,ay=380+(Math.random()-.5)*145,a=Math.atan2(ay-ball.y,gx-ball.x),spd=13+pw*12;ball.owner=null;ball.isPass=false;ball.passerTeam=null;ball.vx=Math.cos(a)*spd;ball.vy=Math.sin(a)*spd;ball.vz=1.5+pw*4.5}
+function triggerPass(){if(matchActive&&!isAutoPlay){const a=getControlledPlayer();if(ball.owner===a)passBall(a)}}
+function startShot(){if(matchActive&&!isAutoPlay){const a=getControlledPlayer();if(ball.owner===a&&!isCharging){isCharging=true;shotCharge=.2}}}
+function releaseShot(){if(isCharging){const a=getControlledPlayer();if(ball.owner===a)shootBall(a,shotCharge);isCharging=false;shotCharge=0;document.getElementById('shot-power-bar').style.width='0%'}}
+
+function stepPhysics(){
+  matchSeconds+=1/60;const vm=Math.floor(matchSeconds);document.getElementById('match-clock').innerText=`${String(vm).padStart(2,'0')}:00`;if(vm>=90){endMatch();return false}
+  const active=getControlledPlayer();document.getElementById('active-player-name').innerText=`${active.data.name} (${active.data.ovr})`;
+  if(!isAutoPlay){
+    let mx=0,my=0;if(keys['ArrowUp']||keys['KeyW'])my-=1;if(keys['ArrowDown']||keys['KeyS'])my+=1;if(keys['ArrowLeft']||keys['KeyA'])mx-=1;if(keys['ArrowRight']||keys['KeyD'])mx+=1;
+    if(active.stamina===undefined)active.stamina=100;const isSprinting=(keys['ShiftLeft']||keys['ShiftRight'])&&active.stamina>5;
+    if(mx||my){const sp=isSprinting?1.45:1,l=Math.hypot(mx,my);active.x+=(mx/l)*active.speed*sp;active.y+=(my/l)*active.speed*sp;active.angle=Math.atan2(my,mx);if(isSprinting)active.stamina=Math.max(0,active.stamina-0.35)}else active.stamina=Math.min(100,active.stamina+0.25);
+    if(ball.owner&&ball.owner.team==='away'&&Math.hypot(active.x-ball.x,active.y-ball.y)<24&&(!ball.owner.stealCd||ball.owner.stealCd<=0)){ball.owner=active;active.stealCd=30}
+    if((keys['KeyE']||keys['KeyQ'])&&(!active.slideCd||active.slideCd<=0)){active.slideCd=25;active.x+=Math.cos(active.angle)*28;active.y+=Math.sin(active.angle)*28;if(Math.hypot(active.x-ball.x,active.y-ball.y)<50){ball.owner=active;ball.vx=0;ball.vy=0;active.stealCd=35}}
+    if(active.slideCd>0)active.slideCd--;if(active.stealCd>0)active.stealCd--;
+    if(isCharging&&ball.owner===active){shotCharge=Math.min(1,shotCharge+.038);document.getElementById('shot-power-bar').style.width=(shotCharge*100)+'%'}
+  }
+  let chaser=null,minChaserDist=9999;players.filter(p=>p.team==='away').forEach(p=>{const d=Math.hypot(p.x-ball.x,p.y-ball.y);if(d<minChaserDist){minChaserDist=d;chaser=p}});
+  players.forEach(p=>{
+    if(!isAutoPlay&&p===active)return;if(p.stealCd>0)p.stealCd--;
+    let tx=p.hx,ty=p.hy,spdMult=0.92;
+    if(p.team==='home'){if(ball.owner===p){tx=1130;ty=380+Math.cos(matchSeconds*2+p.hy)*120;if(p.x>940&&Math.random()<.08)shootBall(p,.84);else if(Math.random()<.028)passBall(p)}else if(!ball.owner||ball.owner.team==='away'){const w=p===active?.88:.48;tx=p.hx+(ball.x-p.hx)*w;ty=p.hy+(ball.y-p.hy)*w}else tx=Math.min(1150,p.hx+310)}
+    else{spdMult=0.68;if(ball.owner===p){tx=170;ty=380+Math.sin(matchSeconds*2)*115;if(p.x<360&&Math.random()<.065)shootBall(p,.74);else if(Math.random()<.02)passBall(p)}else if(p===chaser){tx=ball.x;ty=ball.y}else{tx=p.hx+(ball.x-650)*0.18;ty=p.hy+(ball.y-380)*0.18}}
+    const dx=tx-p.x,dy=ty-p.y,d=Math.hypot(dx,dy);if(d>5){p.x+=(dx/d)*p.speed*spdMult;p.y+=(dy/d)*p.speed*spdMult;p.angle=Math.atan2(dy,dx)}
+    if(!ball.owner&&ball.isPass&&ball.passerTeam!==p.team&&Math.hypot(p.x-ball.x,p.y-ball.y)<22){ball.owner=p;ball.isPass=false;ball.vx=0;ball.vy=0;p.stealCd=25}
+    else if(Math.hypot(p.x-ball.x,p.y-ball.y)<18&&Math.hypot(ball.vx,ball.vy)<9.5){if(!ball.owner){ball.owner=p;ball.isPass=false}else if(ball.owner.team!==p.team&&(!ball.owner.stealCd||ball.owner.stealCd<=0)){if(Math.random()<(p.team==='away'?0.18:0.35)){ball.owner=p;p.stealCd=35}}}
+  });
+  keepers.forEach(k=>{
+    const ty=Math.max(305,Math.min(455,ball.y)),spd=3.8+(k.data.ovr/44);if(Math.abs(ty-k.y)>3)k.y+=Math.sign(ty-k.y)*spd;if(k.dive>0)k.dive--;
+    if(k.holdTimer>0){k.holdTimer--;ball.x=k.x+(k.team==='home'?10:-10);ball.y=k.y;ball.z=4;ball.vx=0;ball.vy=0;ball.vz=0;if(k.holdTimer===0){const mates=players.filter(p=>p.team===k.team);let near=mates[0],md=9999;mates.forEach(m=>{const d=Math.hypot(m.x-k.x,m.y-k.y);if(d<md){md=d;near=m}});const a=Math.atan2(near.y-k.y,near.x-k.x);ball.isPass=true;ball.passerTeam=k.team;ball.vx=Math.cos(a)*12;ball.vy=Math.sin(a)*12;ball.vz=2}return}
+    const shotSpeed=Math.hypot(ball.vx,ball.vy);if(!ball.owner&&Math.hypot(k.x-ball.x,k.y-ball.y)<22&&Math.random()<Math.min(.84,k.data.ovr/148)){if(shotSpeed<17&&ball.z<14){k.holdTimer=38;ball.isPass=false}else{k.dive=20;ball.isPass=false;ball.vx=(k.team==='home'?10:-10);ball.vy=(Math.random()-.5)*12;ball.vz=3.5}}
+  });
+  if(ball.owner){const dribble=Math.sin(matchSeconds*18)*2;ball.x=ball.owner.x+Math.cos(ball.owner.angle)*(14+dribble);ball.y=ball.owner.y+Math.sin(ball.owner.angle)*(14+dribble);ball.z=0;ball.vx=0;ball.vy=0;ball.vz=0}
+  else if(!keepers.some(k=>k.holdTimer>0)){ball.x+=ball.vx;ball.y+=ball.vy;ball.vy+=ball.vx*0.004*Math.sin(matchSeconds*5);ball.vx*=.984;ball.vy*=.984;if(ball.z>0||ball.vz>0){ball.z+=ball.vz;ball.vz-=.36;if(ball.z<=0){ball.z=0;ball.vz=Math.abs(ball.vz)>1.5?-ball.vz*.55:0}}if(Math.hypot(active.x-ball.x,active.y-ball.y)<22&&Math.hypot(ball.vx,ball.vy)<10.5){ball.owner=active;ball.isPass=false}}
+  [[60,300],[60,460],[1240,300],[1240,460]].forEach(post=>{if(Math.hypot(ball.x-post[0],ball.y-post[1])<10){ball.vx*=-0.85;ball.vy=(Math.random()-.5)*12}});
+  if(!goalCooldown&&ball.y>303&&ball.y<457){if(ball.x>1240)triggerGoal('home');if(ball.x<60)triggerGoal('away')}
+  ball.x=Math.max(45,Math.min(1255,ball.x));if(ball.y<40||ball.y>720){ball.y=Math.max(40,Math.min(720,ball.y));ball.vy*=-.75}return true;
+}
+
+function drawPlayer3D(p,idx,isAct){
+  const sliding=p.slideCd>12;ctx.fillStyle='rgba(0,0,0,0.5)';ctx.beginPath();ctx.ellipse(p.x+4,p.y+10,sliding?18:13,6,0,0,Math.PI*2);ctx.fill();
+  if(isAct){ctx.strokeStyle='#00f59b';ctx.lineWidth=2.5;ctx.beginPath();ctx.ellipse(p.x,p.y+8,20,10,0,0,Math.PI*2);ctx.stroke();const st=(p.stamina!==undefined?p.stamina:100)/100;ctx.fillStyle='#1e293b';ctx.fillRect(p.x-15,p.y+21,30,4);ctx.fillStyle=st>0.3?'#00f59b':'#ef4444';ctx.fillRect(p.x-15,p.y+21,30*st,4)}
+  ctx.save();ctx.translate(p.x,p.y);if(sliding||p.dive>0)ctx.rotate(p.team==='home'?0.8:-0.8);
+  const legSwing=Math.sin(matchSeconds*16+idx)*4;ctx.fillStyle='#0f172a';ctx.fillRect(-6,-2+legSwing,4,11);ctx.fillRect(2,-2-legSwing,4,11);
+  const bodyGrad=ctx.createLinearGradient(-10,-16,10,4);bodyGrad.addColorStop(0,'#ffffff');bodyGrad.addColorStop(0.25,p.color);bodyGrad.addColorStop(1,'#090d16');ctx.fillStyle=bodyGrad;ctx.beginPath();ctx.roundRect(-10,-16,20,18,5);ctx.fill();ctx.strokeStyle='#090d16';ctx.lineWidth=1.5;ctx.stroke();
+  ctx.fillStyle='#090d16';ctx.font='900 9px Segoe UI';ctx.textAlign='center';ctx.fillText(p.data.pos==='POR'?'1':((idx%10)+2),0,-4);
+  const headGrad=ctx.createRadialGradient(-2,-24,1,0,-22,8);headGrad.addColorStop(0,'#ffedd5');headGrad.addColorStop(1,'#d97706');ctx.fillStyle=headGrad;ctx.beginPath();ctx.arc(0,-22,7,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#090d16';ctx.lineWidth=1.2;ctx.stroke();ctx.restore();
+  ctx.fillStyle='#fff';ctx.font='bold 11px Segoe UI';ctx.textAlign='center';ctx.fillText(p.data.name,p.x,p.y-33);
+}
+function drawGoal3D(isLeft){
+  const xLine=isLeft?60:1240,xBack=isLeft?18:1282;ctx.fillStyle='rgba(255,255,255,0.14)';ctx.beginPath();ctx.moveTo(xLine,300);ctx.lineTo(xBack,285);ctx.lineTo(xBack,445);ctx.lineTo(xLine,460);ctx.closePath();ctx.fill();
+  ctx.strokeStyle='rgba(255,255,255,0.32)';ctx.lineWidth=1;for(let y=300;y<=460;y+=16){ctx.beginPath();ctx.moveTo(xLine,y);ctx.lineTo(xBack,y-15);ctx.stroke()}
+  ctx.beginPath();ctx.moveTo(xBack,285);ctx.lineTo(xBack,445);ctx.stroke();ctx.strokeStyle='#ffffff';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(xLine,300);ctx.lineTo(xBack,285);ctx.lineTo(xBack,445);ctx.lineTo(xLine,460);ctx.stroke();
+  ctx.lineWidth=4.5;ctx.beginPath();ctx.moveTo(xLine,300);ctx.lineTo(xLine-(isLeft?9:-9),280);ctx.lineTo(xLine-(isLeft?9:-9),440);ctx.lineTo(xLine,460);ctx.stroke();
+}
+function drawStadium(){
+  ctx.fillStyle='#05080f';ctx.fillRect(0,0,canvas.width,canvas.height);const sc=Math.min((canvas.width-16)/1300,(canvas.height-16)/760),ox=(canvas.width-1300*sc)/2,oy=(canvas.height-760*sc)/2;
+  ctx.save();ctx.translate(ox,oy);ctx.scale(sc,sc);ctx.fillStyle='#111827';ctx.fillRect(15,10,1270,740);ctx.strokeStyle='#1f2937';ctx.lineWidth=2;ctx.strokeRect(25,18,1250,724);
+  for(let i=0;i<16;i++){ctx.fillStyle=i%2===0?'#166534':'#14532d';ctx.fillRect(60+i*(1180/16),40,1180/16,680)}
+  const grad=ctx.createRadialGradient(650,380,150,650,380,680);grad.addColorStop(0,'rgba(255,255,255,0.06)');grad.addColorStop(1,'rgba(0,0,0,0.45)');ctx.fillStyle=grad;ctx.fillRect(60,40,1180,680);
+  ctx.strokeStyle='rgba(255,255,255,.88)';ctx.lineWidth=2.5;ctx.strokeRect(60,40,1180,680);ctx.beginPath();ctx.moveTo(650,40);ctx.lineTo(650,720);ctx.stroke();ctx.beginPath();ctx.arc(650,380,82,0,Math.PI*2);ctx.stroke();
+  ctx.strokeRect(60,210,165,340);ctx.strokeRect(1075,210,165,340);ctx.strokeRect(60,285,60,190);ctx.strokeRect(1180,285,60,190);drawGoal3D(true);drawGoal3D(false);
+  const act=getControlledPlayer();[...players,...keepers].sort((a,b)=>a.y-b.y).forEach((p,idx)=>drawPlayer3D(p,idx,p===act));
+  ctx.fillStyle='rgba(0,0,0,0.5)';ctx.beginPath();ctx.ellipse(ball.x+ball.z*0.4,ball.y+6,7,4,0,0,Math.PI*2);ctx.fill();
+  const ballGrad=ctx.createRadialGradient(ball.x-2,ball.y-ball.z-2,1,ball.x,ball.y-ball.z,8);ballGrad.addColorStop(0,'#ffffff');ballGrad.addColorStop(1,'#94a3b8');ctx.fillStyle=ballGrad;ctx.beginPath();ctx.arc(ball.x,ball.y-ball.z,7+ball.z*.18,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#111';ctx.lineWidth=1.5;ctx.stroke();ctx.restore();
+}
+function loop(){if(!matchActive)return;animId=requestAnimationFrame(loop);for(let s=0;s<simSpeed;s++)if(!stepPhysics())return;drawStadium()}
+window.addEventListener('keydown',e=>{keys[e.code]=true;if(!matchActive||isAutoPlay)return;if(e.code==='KeyX'||e.code==='Space')triggerPass();if(e.code==='KeyZ'||e.code==='KeyC'||e.code==='Enter')startShot()});
+window.addEventListener('keyup',e=>{keys[e.code]=false;if(e.code==='KeyZ'||e.code==='KeyC'||e.code==='Enter')releaseShot()});
+renderSquad();
+</script>
+</body>
+</html>
